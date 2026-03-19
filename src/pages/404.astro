@@ -1,0 +1,218 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Isotype from "../components/icons/Isotype.astro";
+
+const pathname = Astro.request.url;
+const lang = pathname.includes("/en/") ? "en" : "es";
+
+const content = {
+  es: {
+    title: "Página no encontrada — Centrarite",
+    description: "La ruta que buscas no existe o fue movida a otra ubicación.",
+    tag: "Error 404",
+    heading: "Esta página",
+    highlight: "no existe",
+    message:
+      "La ruta que buscas no existe o fue movida a otra ubicación. Revisa la URL o regresa al inicio.",
+    cta: "Volver al inicio",
+    ctaHref: "/es/",
+    secondary: "Contactar soporte",
+    secondaryHref: "/es/contacto/",
+  },
+  en: {
+    title: "Page not found — Centrarite",
+    description: "The path you are looking for does not exist or was moved.",
+    tag: "Error 404",
+    heading: "This page",
+    highlight: "doesn't exist",
+    message:
+      "The path you are looking for does not exist or was moved. Check the URL or go back to home.",
+    cta: "Back to home",
+    ctaHref: "/en/",
+    secondary: "Contact support",
+    secondaryHref: "/en/contact/",
+  },
+};
+
+const t = content[lang];
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <div class="bg"></div>
+  <main>
+    <div class="isotype-wrap">
+      <Isotype width={72} height={72} />
+    </div>
+
+    <div class="tag">
+      <span class="tag-dot"></span>
+      {t.tag}
+    </div>
+
+    <h1>{t.heading} <span>{t.highlight}</span></h1>
+    <p>{t.message}</p>
+
+    <div class="actions">
+      <a href={t.ctaHref} class="cta-primary">{t.cta}</a>
+      <a href={t.secondaryHref} class="cta-secondary">{t.secondary}</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .bg {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 50% 0%,
+        rgba(29, 111, 191, 0.18) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 40% 40% at 80% 80%,
+        rgba(77, 159, 236, 0.07) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 30% 30% at 10% 90%,
+        rgba(123, 200, 246, 0.05) 0%,
+        transparent 60%
+      );
+  }
+  .bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      rgba(77, 159, 236, 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 40px 40px;
+    mask-image: radial-gradient(
+      ellipse 80% 80% at 50% 50%,
+      black 20%,
+      transparent 100%
+    );
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .isotype-wrap {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .isotype-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(77, 159, 236, 0.15) 0%,
+      transparent 70%
+    );
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(77, 159, 236, 0.1);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    opacity: 0.7;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  h1 span {
+    color: var(--blue-main);
+  }
+  p {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 360px;
+    margin-bottom: 32px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cta-text);
+    background: var(--blue-main);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+  }
+  .cta-primary:hover {
+    background: var(--blue-accent);
+    transform: translateY(-1px);
+  }
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.18);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      transform 0.15s;
+  }
+  .cta-secondary:hover {
+    color: var(--blue-accent);
+    background: rgba(77, 159, 236, 0.14);
+    transform: translateY(-1px);
+  }
+</style>

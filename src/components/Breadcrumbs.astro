@@ -1,0 +1,84 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+const siteURL = "https://centrarite.com";
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <ol>
+    {
+      crumbs.map((crumb, i) => (
+        <li>
+          {crumb.href && i < crumbs.length - 1 ? (
+            <a href={crumb.href}>{crumb.label}</a>
+          ) : (
+            <span aria-current="page">{crumb.label}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.label,
+      ...(crumb.href ? { item: `${siteURL}${crumb.href}` } : {}),
+    })),
+  })}
+/>
+
+<style>
+  .breadcrumbs {
+    padding: 0 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  li + li::before {
+    content: "/";
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--blue-accent);
+  }
+  span {
+    color: var(--blue-accent);
+    font-weight: 500;
+  }
+</style>

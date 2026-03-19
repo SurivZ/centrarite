@@ -1,0 +1,5 @@
+---
+const lang = Astro.request.headers.get("accept-language");
+const prefersEnglish = lang?.startsWith("en");
+return Astro.redirect(prefersEnglish ? "/en/" : "/es/");
+---

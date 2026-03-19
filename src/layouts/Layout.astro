@@ -1,5 +1,8 @@
 ---
 import { type Language } from "../i18n";
+import Loader from "../components/Loader.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   lang: Language;
@@ -12,14 +15,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: light)")
+          .matches
+          ? "light"
+          : "dark";
+        document.documentElement.dataset.theme = stored ?? preferred;
+      })();
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Centrarite" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -32,6 +45,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://centrarite.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "es" ? "es_CO" : "en_US"} />
+    <meta property="og:site_name" content="Centrarite" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://centrarite.com/og-image.png" />
 
     <link
       rel="alternate"
@@ -50,17 +73,125 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
 
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <div id="page-loader">
+      <Loader />
+    </div>
+    <Navbar lang={lang} currentPath={Astro.url.pathname} />
     <slot />
+    <Footer lang={lang} />
   </body>
 </html>
 
-<style>
+<style is:global>
+  :root {
+    --font-display: "Oxanium", sans-serif;
+    --font-sans: "IBM Plex Sans", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg-base: #060d1a;
+    --bg-surface: #0d1117;
+    --bg-elevated: #111827;
+    --bg-hover: #0d2240;
+    --blue-deep: #1d6fbf;
+    --blue-main: #4d9fec;
+    --blue-accent: #7bc8f6;
+    --blue-soft: #b8e2fb;
+    --text-primary: #f0f6ff;
+    --text-secondary: #b4d2f0;
+    --text-muted: #6b8fad;
+    --border-subtle: rgba(29, 58, 92, 0.8);
+    --border-mid: #2a5280;
+    --nav-bg: rgba(6, 13, 26, 0.55);
+    --nav-border: rgba(77, 159, 236, 0.15);
+    --dropdown-bg: rgba(6, 13, 26, 0.97);
+    --cta-text: #0d1117;
+  }
+
+  :root[data-theme="light"] {
+    --bg-base: #f0f7ff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #e3eef9;
+    --bg-hover: #d6e8f5;
+    --blue-deep: #0a4a8f;
+    --blue-main: #1d6fbf;
+    --blue-accent: #2563eb;
+    --blue-soft: #93c5fd;
+    --text-primary: #0a1628;
+    --text-secondary: #2d4a6b;
+    --text-muted: #5b7a99;
+    --border-subtle: #cbd9e8;
+    --border-mid: #a0bdd4;
+    --nav-bg: rgba(240, 247, 255, 0.7);
+    --nav-border: rgba(160, 189, 212, 0.5);
+    --dropdown-bg: rgba(248, 252, 255, 0.98);
+    --cta-text: #ffffff;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
   html,
   body {
-    margin: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    background-color: var(--bg-base);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  #page-loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-base);
+    z-index: 9999;
+    transition: opacity 0.4s ease;
+  }
+
+  #page-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
   }
 </style>
+
+<script>
+  window.addEventListener("load", () => {
+    document.getElementById("page-loader")?.classList.add("hidden");
+  });
+</script>

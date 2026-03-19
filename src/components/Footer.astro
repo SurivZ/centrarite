@@ -1,0 +1,260 @@
+---
+import { t, type Language } from "../i18n";
+import Isotype from "./icons/Isotype.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+
+const currentYear = new Date().getFullYear();
+
+const tagline =
+  lang === "es"
+    ? "Ingeniería que escala, software que perdura"
+    : "Engineering that scales, software that lasts";
+
+const columns = [
+  {
+    title: t(lang, "footer.services"),
+    links: [
+      {
+        label: t(lang, "nav.development"),
+        href: t(lang, "nav.development.href"),
+      },
+      {
+        label: t(lang, "nav.consulting"),
+        href: t(lang, "nav.consulting.href"),
+      },
+      { label: t(lang, "nav.training"), href: t(lang, "nav.training.href") },
+    ],
+  },
+  {
+    title: t(lang, "footer.products"),
+    links: [
+      {
+        label: t(lang, "nav.inventaurant"),
+        href: t(lang, "nav.inventaurant.href"),
+      },
+    ],
+  },
+  {
+    title: t(lang, "footer.company"),
+    links: [
+      { label: t(lang, "nav.about"), href: t(lang, "nav.about.href") },
+      {
+        label: t(lang, "footer.privacy"),
+        href: t(lang, "footer.privacy.href"),
+      },
+    ],
+  },
+  {
+    title: t(lang, "footer.contact"),
+    links: [
+      {
+        label:
+          lang === "es" ? "contacto@centrarite.com" : "contact@centrarite.com",
+        href:
+          lang === "es"
+            ? "mailto:contacto@centrarite.com"
+            : "mailto:contact@centrarite.com",
+      },
+      { label: "LinkedIn", href: "https://linkedin.com/in/SurivZ" },
+      { label: "GitHub", href: "https://github.com/SurivZ" },
+    ],
+  },
+];
+
+const copyright =
+  lang === "es"
+    ? `© ${currentYear} Centrarite. Todos los derechos reservados.`
+    : `© ${currentYear} Centrarite. All rights reserved.`;
+---
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href={lang === "es" ? "/es/" : "/en/"} class="footer-logo">
+          <Isotype width={28} height={28} />
+          <span class="footer-logo-name">Centrarite</span>
+        </a>
+        <p class="footer-tagline">{tagline}</p>
+      </div>
+
+      <nav
+        class="footer-columns"
+        aria-label={lang === "es"
+          ? "Navegación del pie de página"
+          : "Footer navigation"}
+      >
+        {
+          columns.map((col) => (
+            <div class="footer-column">
+              <p class="footer-column-title">{col.title}</p>
+              <ul>
+                {col.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={
+                        link.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        link.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">{copyright}</p>
+      <div class="footer-lang">
+        <a href={lang === "es" ? "/en/" : "/es/"} class="footer-lang-switch">
+          {lang === "es" ? "English" : "Español"}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 64px 24px 32px;
+    margin-top: auto;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .footer-logo-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+  }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 240px;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .footer-column-title {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  li a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+    line-height: 1.4;
+    word-break: break-all;
+  }
+  li a:hover {
+    color: var(--blue-accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-copyright {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .footer-lang-switch {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .footer-lang-switch:hover {
+    color: var(--blue-accent);
+    border-color: var(--blue-main);
+  }
+
+  @media (max-width: 900px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+    .footer-columns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

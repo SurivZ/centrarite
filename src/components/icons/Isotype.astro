@@ -1,0 +1,64 @@
+---
+interface Props {
+  width?: number;
+  height?: number;
+}
+const { width = 32, height = 32 } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+  width={width}
+  height={height}
+>
+  <style>
+    .line-s {
+      stroke: #4d9fec;
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    .node-s {
+      fill: #4d9fec;
+    }
+    .center-s {
+      fill: #7bc8f6;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .line-s {
+        stroke: #1d6fbf;
+      }
+      .node-s {
+        fill: #1d6fbf;
+      }
+      .center-s {
+        fill: #2563eb;
+      }
+    }
+  </style>
+
+  <line x1="50" y1="50" x2="50"   y2="18" class="line-s"/>
+  <line x1="50" y1="50" x2="77.7" y2="34" class="line-s"/>
+  <line x1="50" y1="50" x2="77.7" y2="66" class="line-s"/>
+  <line x1="50" y1="50" x2="50"   y2="82" class="line-s"/>
+  <line x1="50" y1="50" x2="22.3" y2="66" class="line-s"/>
+  <line x1="50" y1="50" x2="22.3" y2="34" class="line-s"/>
+
+  <line x1="50"   y1="18" x2="77.7" y2="34" class="line-s"/>
+  <line x1="77.7" y1="34" x2="77.7" y2="66" class="line-s"/>
+  <line x1="77.7" y1="66" x2="50"   y2="82" class="line-s"/>
+  <line x1="50"   y1="82" x2="22.3" y2="66" class="line-s"/>
+  <line x1="22.3" y1="66" x2="22.3" y2="34" class="line-s"/>
+  <line x1="22.3" y1="34" x2="50"   y2="18" class="line-s"/>
+
+  <circle cx="50"   cy="18" r="8" class="node-s"/>
+  <circle cx="77.7" cy="34" r="8" class="node-s"/>
+  <circle cx="77.7" cy="66" r="8" class="node-s"/>
+  <circle cx="50"   cy="82" r="8" class="node-s"/>
+  <circle cx="22.3" cy="66" r="8" class="node-s"/>
+  <circle cx="22.3" cy="34" r="8" class="node-s"/>
+
+  <circle cx="50" cy="50" r="9" class="center-s"/>
+</svg>

@@ -1,0 +1,262 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+
+const lang = "es";
+---
+
+<Layout
+  lang={lang}
+  title="Política de Privacidad — Centrarite"
+  description="Conoce cómo Centrarite recopila, usa y protege tus datos personales."
+>
+  <main>
+    <div class="container">
+      <Breadcrumbs
+        crumbs={[
+          { label: "Inicio", href: "/es/" },
+          { label: "Política de privacidad" },
+        ]}
+      />
+      <header class="doc-header">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          Legal
+        </div>
+        <h1>Política de Privacidad</h1>
+        <p class="updated">Última actualización: marzo de 2025</p>
+      </header>
+
+      <div class="content">
+        <section>
+          <h2>1. Responsable del tratamiento</h2>
+          <p>
+            Centrarite es responsable del tratamiento de los datos personales
+            recopilados a través de este sitio web. Para cualquier consulta
+            relacionada con esta política puedes contactarnos en <a
+              href="mailto:privacidad@centrarite.com"
+              >privacidad@centrarite.com</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Datos que recopilamos</h2>
+          <p>
+            Recopilamos únicamente los datos que tú nos proporcionas
+            voluntariamente a través del formulario de contacto:
+          </p>
+          <ul>
+            <li>Nombre completo</li>
+            <li>Dirección de correo electrónico</li>
+            <li>Número de teléfono (opcional)</li>
+            <li>Mensaje o consulta</li>
+          </ul>
+          <p>
+            No recopilamos datos de navegación, no usamos cookies de rastreo ni
+            instalamos ningún tipo de tecnología de seguimiento en tu
+            dispositivo.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Finalidad del tratamiento</h2>
+          <p>Los datos recopilados se utilizan exclusivamente para:</p>
+          <ul>
+            <li>Responder tu consulta o mensaje</li>
+            <li>
+              Enviarte información sobre nuestros servicios cuando la hayas
+              solicitado expresamente
+            </li>
+            <li>
+              Gestionar la relación comercial en caso de que se establezca
+            </li>
+          </ul>
+          <p>
+            No compartimos, vendemos ni cedemos tus datos a terceros bajo
+            ninguna circunstancia.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Base legal</h2>
+          <p>
+            El tratamiento de tus datos se realiza con base en tu consentimiento
+            explícito al enviar el formulario de contacto, en cumplimiento de la
+            Ley 1581 de 2012 de Protección de Datos Personales de Colombia y sus
+            decretos reglamentarios.
+          </p>
+          <p>
+            Si eres residente de la Unión Europea, el tratamiento se realiza
+            igualmente bajo las bases legales establecidas en el Reglamento
+            General de Protección de Datos (RGPD/GDPR).
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Almacenamiento y seguridad</h2>
+          <p>
+            Tus datos se almacenan en servidores seguros ubicados en la Unión
+            Europea bajo la administración de Hostinger. Aplicamos medidas
+            técnicas y organizativas razonables para proteger tu información
+            contra acceso no autorizado, pérdida o alteración.
+          </p>
+          <p>
+            Los datos del formulario de contacto se conservan por un período
+            máximo de <strong>2 años</strong> desde la última interacción, tras lo
+            cual son eliminados de forma segura.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Tus derechos</h2>
+          <p>De acuerdo con la legislación aplicable, tienes derecho a:</p>
+          <ul>
+            <li>
+              <strong>Conocer</strong> qué datos tuyos tenemos almacenados
+            </li>
+            <li><strong>Actualizar</strong> o corregir información inexacta</li>
+            <li>
+              <strong>Suprimir</strong> tus datos cuando ya no sean necesarios
+            </li>
+            <li>
+              <strong>Revocar</strong> el consentimiento en cualquier momento
+            </li>
+            <li>
+              <strong>Presentar una queja</strong> ante la Superintendencia de Industria
+              y Comercio (SIC) si consideras que tus derechos han sido vulnerados
+            </li>
+          </ul>
+          <p>
+            Para ejercer cualquiera de estos derechos escríbenos a <a
+              href="mailto:privacidad@centrarite.com"
+              >privacidad@centrarite.com</a
+            > identificándote. Responderemos en un plazo máximo de 15 días hábiles.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Cookies</h2>
+          <p>
+            Este sitio web no utiliza cookies de rastreo, publicidad ni
+            analítica. No instalamos ningún tipo de tecnología de seguimiento en
+            tu dispositivo.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Cambios en esta política</h2>
+          <p>
+            Nos reservamos el derecho de actualizar esta política cuando sea
+            necesario. Cualquier cambio significativo será comunicado de forma
+            visible en el sitio web. La fecha de última actualización siempre
+            estará indicada al inicio del documento.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+    padding: 120px 24px 80px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  nav[aria-label="Breadcrumb"] {
+    margin-bottom: 32px;
+    padding: 0;
+  }
+  .doc-header {
+    margin-bottom: 48px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(77, 159, 236, 0.1);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    opacity: 0.7;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .updated {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+  }
+  li {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  a {
+    color: var(--blue-main);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--blue-accent);
+  }
+</style>

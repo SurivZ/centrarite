@@ -1,0 +1,707 @@
+---
+import { t, type Language } from "../i18n";
+import Isotype from "./icons/Isotype.astro";
+
+interface Props {
+  lang: Language;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+
+const services = [
+  {
+    href: t(lang, "nav.development.href"),
+    label: t(lang, "nav.development"),
+    desc: t(lang, "nav.development.desc"),
+  },
+  {
+    href: t(lang, "nav.consulting.href"),
+    label: t(lang, "nav.consulting"),
+    desc: t(lang, "nav.consulting.desc"),
+  },
+  {
+    href: t(lang, "nav.training.href"),
+    label: t(lang, "nav.training"),
+    desc: t(lang, "nav.training.desc"),
+  },
+];
+
+const products = [
+  {
+    href: t(lang, "nav.inventaurant.href"),
+    label: t(lang, "nav.inventaurant"),
+    desc: t(lang, "nav.inventaurant.desc"),
+  },
+];
+
+const aboutHref = t(lang, "nav.about.href");
+const aboutLabel = t(lang, "nav.about");
+const ctaHref = t(lang, "nav.contact.href");
+const ctaLabel = t(lang, "nav.contact");
+const openMenu = t(lang, "nav.open-menu");
+const toggleThemeLabel = t(lang, "nav.toggle-theme");
+---
+
+<nav>
+  <a href={lang === "es" ? "/es/" : "/en/"} class="nav-logo">
+    <Isotype width={30} height={30} />
+    <span class="nav-logo-name">Centrarite</span>
+  </a>
+
+  <ul class="nav-center">
+    <li class="nav-item" id="item-services">
+      <button
+        class="nav-dropdown-trigger"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        {t(lang, "nav.services")}
+        <svg
+          class="chevron"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6l4 4 4-4"></path>
+        </svg>
+      </button>
+      <div class="dropdown" role="menu">
+        <div class="dropdown-inner">
+          {
+            services.map((s) => (
+              <a
+                href={s.href}
+                role="menuitem"
+                class={currentPath.startsWith(s.href) ? "active" : ""}
+              >
+                <span class="dropdown-label">{s.label}</span>
+                <span class="dropdown-desc">{s.desc}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item" id="item-products">
+      <button
+        class="nav-dropdown-trigger"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        {t(lang, "nav.products")}
+        <svg
+          class="chevron"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6l4 4 4-4"></path>
+        </svg>
+      </button>
+      <div class="dropdown" role="menu">
+        <div class="dropdown-inner">
+          {
+            products.map((p) => (
+              <a
+                href={p.href}
+                role="menuitem"
+                class={currentPath.startsWith(p.href) ? "active" : ""}
+              >
+                <span class="dropdown-label">{p.label}</span>
+                <span class="dropdown-desc">{p.desc}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a
+        href={aboutHref}
+        class={currentPath.startsWith(aboutHref) ? "active" : ""}
+      >
+        {aboutLabel}
+      </a>
+    </li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-selector">
+      <a
+        href={currentPath.replace(`/${lang}/`, "/es/")}
+        class={lang === "es" ? "active" : ""}>ES</a
+      >
+      <a
+        href={currentPath.replace(`/${lang}/`, "/en/")}
+        class={lang === "en" ? "active" : ""}>EN</a
+      >
+    </div>
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      aria-label={toggleThemeLabel}
+    >
+      <svg
+        class="icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+      </svg>
+      <svg
+        class="icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+    <a href={ctaHref} class="nav-cta">{ctaLabel}</a>
+  </div>
+
+  <button
+    class="nav-hamburger"
+    id="hamburger"
+    aria-label={openMenu}
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="mobile-menu" aria-hidden="true">
+  <div class="nav-mobile-inner">
+    <p class="nav-mobile-section">{t(lang, "nav.services")}</p>
+    {services.map((s) => <a href={s.href}>{s.label}</a>)}
+
+    <p class="nav-mobile-section">{t(lang, "nav.products")}</p>
+    {products.map((p) => <a href={p.href}>{p.label}</a>)}
+
+    <p class="nav-mobile-section">{t(lang, "nav.about")}</p>
+    <a href={aboutHref}>{aboutLabel}</a>
+
+    <div class="nav-mobile-bottom">
+      <div class="lang-selector">
+        <a
+          href={currentPath.replace(`/${lang}/`, "/es/")}
+          class={lang === "es" ? "active" : ""}>ES</a
+        >
+        <a
+          href={currentPath.replace(`/${lang}/`, "/en/")}
+          class={lang === "en" ? "active" : ""}>EN</a
+        >
+      </div>
+      <button
+        class="theme-toggle"
+        id="theme-toggle-mobile"
+        aria-label={toggleThemeLabel}
+      >
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+        </svg>
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href={ctaHref} class="nav-cta">{ctaLabel}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 1100px;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px) saturate(1.8);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    border: 1px solid var(--nav-border);
+    border-radius: 16px;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow:
+      0 4px 32px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-logo-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+  }
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > a,
+  .nav-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-item > a:hover,
+  .nav-dropdown-trigger:hover,
+  .nav-item > a.active,
+  .nav-item.open > .nav-dropdown-trigger {
+    color: var(--blue-accent);
+    background: rgba(77, 159, 236, 0.08);
+  }
+  .chevron {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.25s;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+  .nav-item.open .chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    padding-top: 10px;
+    left: 0;
+    min-width: 210px;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    z-index: 200;
+  }
+  .dropdown-inner {
+    background: var(--dropdown-bg);
+    border: 1px solid var(--nav-border);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+  .nav-item.open .dropdown {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+  .dropdown a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .dropdown a:hover,
+  .dropdown a.active {
+    background: rgba(77, 159, 236, 0.08);
+  }
+  .dropdown-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: color 0.3s;
+  }
+  .dropdown-desc {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: color 0.3s;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    background: rgba(77, 159, 236, 0.06);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 3px;
+    transition: border-color 0.3s;
+  }
+  .lang-selector a {
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 5px;
+    letter-spacing: 0.05em;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+  .lang-selector a.active {
+    background: rgba(77, 159, 236, 0.18);
+    color: var(--blue-accent);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(77, 159, 236, 0.06);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--blue-accent);
+    transition:
+      background 0.2s,
+      border-color 0.3s;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover {
+    background: rgba(77, 159, 236, 0.12);
+  }
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
+  .icon-sun {
+    display: none;
+  }
+  .icon-moon {
+    display: block;
+  }
+  :global([data-theme="light"]) .icon-sun {
+    display: block;
+  }
+  :global([data-theme="light"]) .icon-moon {
+    display: none;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cta-text);
+    background: var(--blue-main);
+    border-radius: 8px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: var(--blue-accent);
+    transform: translateY(-1px);
+  }
+  :global([data-theme="light"]) .nav-cta:hover {
+    background: var(--blue-deep);
+  }
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    background: rgba(77, 159, 236, 0.06);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--blue-accent);
+    border-radius: 2px;
+    transition:
+      transform 0.3s,
+      opacity 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .nav-hamburger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .nav-hamburger.open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .nav-mobile {
+    position: fixed;
+    top: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 1100px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--nav-border);
+    border-radius: 16px;
+    z-index: 999;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+      max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s;
+  }
+  .nav-mobile.open {
+    max-height: 600px;
+    opacity: 1;
+  }
+  .nav-mobile-inner {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-mobile-section {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 10px 14px 4px;
+  }
+  .nav-mobile a {
+    display: block;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 10px;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+  .nav-mobile a:hover,
+  .nav-mobile a.active {
+    color: var(--blue-accent);
+    background: rgba(77, 159, 236, 0.08);
+  }
+  .nav-mobile-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 4px;
+  }
+  .nav-mobile-bottom .nav-cta {
+    flex: 1;
+    justify-content: center;
+    padding: 10px;
+    font-size: 14px;
+  }
+  @media (max-width: 768px) {
+    .nav-center,
+    .nav-right {
+      display: none;
+    }
+    .nav-hamburger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>(".nav-item[id]");
+
+  items.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>(
+      ".nav-dropdown-trigger",
+    );
+
+    item.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 768) {
+        items.forEach((i) => {
+          i.classList.remove("open");
+          i.querySelector(".nav-dropdown-trigger")?.setAttribute(
+            "aria-expanded",
+            "false",
+          );
+        });
+        item.classList.add("open");
+        trigger?.setAttribute("aria-expanded", "true");
+      }
+    });
+    item.addEventListener("mouseleave", () => {
+      if (window.innerWidth > 768) {
+        item.classList.remove("open");
+        trigger?.setAttribute("aria-expanded", "false");
+      }
+    });
+    trigger?.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        const isOpen = item.classList.contains("open");
+        items.forEach((i) => {
+          i.classList.remove("open");
+          i.querySelector(".nav-dropdown-trigger")?.setAttribute(
+            "aria-expanded",
+            "false",
+          );
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest(".nav-item")) {
+      items.forEach((i) => {
+        i.classList.remove("open");
+        i.querySelector(".nav-dropdown-trigger")?.setAttribute(
+          "aria-expanded",
+          "false",
+        );
+      });
+    }
+  });
+
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  hamburger?.addEventListener("click", () => {
+    const isOpen = mobileMenu?.classList.toggle("open");
+    hamburger.classList.toggle("open");
+    hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    mobileMenu?.setAttribute("aria-hidden", isOpen ? "false" : "true");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      !hamburger?.contains(e.target as Node) &&
+      !mobileMenu?.contains(e.target as Node)
+    ) {
+      hamburger?.classList.remove("open");
+      mobileMenu?.classList.remove("open");
+      hamburger?.setAttribute("aria-expanded", "false");
+      mobileMenu?.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  function applyTheme(theme: string) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.dataset.theme;
+    applyTheme(current === "dark" ? "light" : "dark");
+  }
+
+  document
+    .getElementById("theme-toggle")
+    ?.addEventListener("click", toggleTheme);
+  document
+    .getElementById("theme-toggle-mobile")
+    ?.addEventListener("click", toggleTheme);
+</script>

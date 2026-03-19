@@ -1,0 +1,249 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+
+const lang = "en";
+---
+
+<Layout
+  lang={lang}
+  title="Privacy Policy — Centrarite"
+  description="Learn how Centrarite collects, uses and protects your personal data."
+>
+  <main>
+    <div class="container">
+      <Breadcrumbs
+        crumbs={[{ label: "Home", href: "/en/" }, { label: "Privacy policy" }]}
+      />
+      <header class="doc-header">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          Legal
+        </div>
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: March 2025</p>
+      </header>
+
+      <div class="content">
+        <section>
+          <h2>1. Data Controller</h2>
+          <p>
+            Centrarite is responsible for the processing of personal data
+            collected through this website. For any questions related to this
+            policy, you can contact us at <a
+              href="mailto:privacy@centrarite.com">privacy@centrarite.com</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Data We Collect</h2>
+          <p>
+            We only collect data that you voluntarily provide through our
+            contact form:
+          </p>
+          <ul>
+            <li>Full name</li>
+            <li>Email address</li>
+            <li>Phone number (optional)</li>
+            <li>Message or inquiry</li>
+          </ul>
+          <p>
+            We do not collect browsing data, use tracking cookies, or install
+            any tracking technology on your device.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Purpose of Processing</h2>
+          <p>The data collected is used exclusively to:</p>
+          <ul>
+            <li>Respond to your inquiry or message</li>
+            <li>
+              Send you information about our services when you have explicitly
+              requested it
+            </li>
+            <li>Manage the business relationship if one is established</li>
+          </ul>
+          <p>
+            We do not share, sell, or transfer your data to third parties under
+            any circumstances.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Legal Basis</h2>
+          <p>
+            The processing of your data is based on your explicit consent when
+            submitting the contact form, in compliance with Colombia's Personal
+            Data Protection Law 1581 of 2012 and its regulatory decrees.
+          </p>
+          <p>
+            If you are a resident of the European Union, processing is also
+            carried out under the legal bases established by the General Data
+            Protection Regulation (GDPR).
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Storage and Security</h2>
+          <p>
+            Your data is stored on secure servers located in the European Union
+            under Hostinger's administration. We apply reasonable technical and
+            organizational measures to protect your information against
+            unauthorized access, loss, or alteration.
+          </p>
+          <p>
+            Contact form data is retained for a maximum period of <strong
+              >2 years</strong
+            > from the last interaction, after which it is securely deleted.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Your Rights</h2>
+          <p>Under applicable law, you have the right to:</p>
+          <ul>
+            <li><strong>Access</strong> the data we hold about you</li>
+            <li><strong>Update</strong> or correct inaccurate information</li>
+            <li>
+              <strong>Delete</strong> your data when it is no longer necessary
+            </li>
+            <li><strong>Withdraw</strong> your consent at any time</li>
+            <li>
+              <strong>File a complaint</strong> with the relevant data protection
+              authority if you believe your rights have been violated
+            </li>
+          </ul>
+          <p>
+            To exercise any of these rights, write to us at <a
+              href="mailto:privacy@centrarite.com">privacy@centrarite.com</a
+            > identifying yourself. We will respond within a maximum of 15 business
+            days.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Cookies</h2>
+          <p>
+            This website does not use tracking, advertising, or analytics
+            cookies. We do not install any tracking technology on your device.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Changes to This Policy</h2>
+          <p>
+            We reserve the right to update this policy when necessary. Any
+            significant changes will be communicated prominently on the website.
+            The last updated date will always be indicated at the top of the
+            document.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+    padding: 120px 24px 80px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  nav[aria-label="Breadcrumb"] {
+    margin-bottom: 32px;
+    padding: 0;
+  }
+  .doc-header {
+    margin-bottom: 48px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(77, 159, 236, 0.1);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    opacity: 0.7;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .updated {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+  }
+  li {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  a {
+    color: var(--blue-main);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--blue-accent);
+  }
+</style>
