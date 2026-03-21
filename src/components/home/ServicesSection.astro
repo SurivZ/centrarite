@@ -14,29 +14,35 @@ const { lang } = Astro.props;
   <h2 class="section-title" set:html={t(lang, "section.services.title")} />
   <p class="section-subtitle">{t(lang, "section.services.subtitle")}</p>
 
-  <div class="services-grid">
-    <ServiceCard
-      name={t(lang, "nav.development")}
-      description={t(lang, "section.services.development.desc")}
-      href={t(lang, "nav.development.href")}
-      cta={t(lang, "section.learn-more")}
-      icon="code"
-    />
-    <ServiceCard
-      name={t(lang, "nav.consulting")}
-      description={t(lang, "section.services.consulting.desc")}
-      href={t(lang, "nav.consulting.href")}
-      cta={t(lang, "section.learn-more")}
-      icon="consulting"
-    />
-    <ServiceCard
-      name={t(lang, "nav.training")}
-      description={t(lang, "section.services.training.desc")}
-      href={t(lang, "nav.training.href")}
-      cta={t(lang, "section.learn-more")}
-      icon="training"
-    />
-  </div>
+  <ul class="services-grid" role="list">
+    <li>
+      <ServiceCard
+        name={t(lang, "nav.development")}
+        description={t(lang, "section.services.development.desc")}
+        href={t(lang, "nav.development.href")}
+        cta={t(lang, "section.learn-more")}
+        icon="code"
+      />
+    </li>
+    <li>
+      <ServiceCard
+        name={t(lang, "nav.consulting")}
+        description={t(lang, "section.services.consulting.desc")}
+        href={t(lang, "nav.consulting.href")}
+        cta={t(lang, "section.learn-more")}
+        icon="consulting"
+      />
+    </li>
+    <li>
+      <ServiceCard
+        name={t(lang, "nav.training")}
+        description={t(lang, "section.services.training.desc")}
+        href={t(lang, "nav.training.href")}
+        cta={t(lang, "section.learn-more")}
+        icon="training"
+      />
+    </li>
+  </ul>
 </section>
 
 <style>
@@ -68,6 +74,10 @@ const { lang } = Astro.props;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+  }
+  .services-grid li {
+    list-style: none;
+    display: contents;
   }
   @media (max-width: 900px) {
     .section {

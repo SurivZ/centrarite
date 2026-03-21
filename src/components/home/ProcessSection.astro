@@ -36,17 +36,21 @@ const steps = [
   <h2 class="section-title" set:html={t(lang, "section.process.title")} />
   <p class="section-subtitle">{t(lang, "section.process.subtitle")}</p>
 
-  <div class="process-steps">
+  <ol class="process-steps">
     {
       steps.map((s) => (
-        <div class="process-step">
-          <div class="process-num">{s.num}</div>
-          <div class="process-name">{s.title}</div>
-          <p class="process-desc">{s.desc}</p>
-        </div>
+        <li class="process-step">
+          <div class="process-num" aria-hidden="true">
+            {s.num}
+          </div>
+          <div class="process-step-content">
+            <h3 class="process-name">{s.title}</h3>
+            <p class="process-desc">{s.desc}</p>
+          </div>
+        </li>
       ))
     }
-  </div>
+  </ol>
 </section>
 
 <style>
@@ -79,6 +83,9 @@ const steps = [
     grid-template-columns: repeat(4, 1fr);
     gap: 0;
     position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
   .process-steps::before {
     content: "";
@@ -142,10 +149,18 @@ const steps = [
       display: none;
     }
     .process-step {
+      flex-direction: row;
       align-items: flex-start;
       text-align: left;
-      flex-direction: row;
       gap: 16px;
+    }
+    .process-num {
+      flex-shrink: 0;
+    }
+    .process-step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .process-num {
       flex-shrink: 0;

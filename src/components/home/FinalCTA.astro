@@ -7,20 +7,24 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div class="cta-final">
+<section class="cta-final" aria-labelledby="cta-final-heading">
   <div class="cta-final-box">
-    <h2 class="cta-final-title" set:html={t(lang, "cta.final.title")} />
+    <h2
+      id="cta-final-heading"
+      class="cta-final-title"
+      set:html={t(lang, "cta.final.title")}
+    />
     <p class="cta-final-desc">{t(lang, "cta.final.desc")}</p>
     <div class="cta-actions">
       <a href={t(lang, "nav.contact.href")} class="btn-primary">
         {t(lang, "nav.contact")}
       </a>
       <a href={t(lang, "nav.services.href")} class="btn-secondary">
-        {t(lang, "hero.cta.secondary")} →
+        {t(lang, "hero.cta.secondary")}<span aria-hidden="true"> →</span>
       </a>
     </div>
   </div>
-</div>
+</section>
 
 <style>
   .cta-final {

@@ -13,9 +13,9 @@ const { lang } = Astro.props;
   <h2 class="section-title" set:html={t(lang, "section.products.title")} />
   <p class="section-subtitle">{t(lang, "section.products.subtitle")}</p>
 
-  <div class="product-card">
+  <article class="product-card">
     <div class="product-info">
-      <div class="product-badge">
+      <div class="product-badge" aria-hidden="true">
         SaaS · {t(lang, "section.products.status")}
       </div>
       <h3 class="product-name">Inventaurant</h3>
@@ -23,28 +23,33 @@ const { lang } = Astro.props;
         {t(lang, "section.products.inventaurant.desc")}
       </p>
       <a href={t(lang, "nav.inventaurant.href")} class="btn-secondary">
-        {t(lang, "section.learn-more")} →
+        {t(lang, "section.learn-more")}<span aria-hidden="true"> →</span>
       </a>
     </div>
-    <div class="product-visual">
+
+    <div class="product-visual" aria-hidden="true">
       <div class="product-row">
-        <span class="product-row-label">insumos.stock</span>
+        <span class="product-row-label">
+          {t(lang, "product.mock.supplies")}
+        </span>
         <span class="product-row-value">847 items</span>
       </div>
       <div class="product-row">
-        <span class="product-row-label">merma.hoy</span>
+        <span class="product-row-label">{t(lang, "product.mock.waste")}</span>
         <span class="product-row-value">2.3%</span>
       </div>
       <div class="product-row">
-        <span class="product-row-label">proveedores.activos</span>
+        <span class="product-row-label"
+          >{t(lang, "product.mock.suppliers")}</span
+        >
         <span class="product-row-value">12</span>
       </div>
       <div class="product-row">
-        <span class="product-row-label">costo.porcion</span>
+        <span class="product-row-label">{t(lang, "product.mock.cost")}</span>
         <span class="product-row-value">$4.200</span>
       </div>
     </div>
-  </div>
+  </article>
 </section>
 
 <style>

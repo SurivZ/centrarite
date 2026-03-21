@@ -20,17 +20,19 @@ const differentiators = [
   <h2 class="section-title" set:html={t(lang, "section.why.title")} />
   <p class="section-subtitle">{t(lang, "section.why.subtitle")}</p>
 
-  <div class="diff-grid">
+  <ul class="diff-grid" role="list">
     {
       differentiators.map((d) => (
-        <div class="diff-card">
-          <div class="diff-number">{d.num}</div>
-          <div class="diff-title">{d.title}</div>
+        <li class="diff-card">
+          <div class="diff-number" aria-hidden="true">
+            {d.num}
+          </div>
+          <h3 class="diff-title">{d.title}</h3>
           <p class="diff-desc">{d.desc}</p>
-        </div>
+        </li>
       ))
     }
-  </div>
+  </ul>
 </section>
 
 <style>
@@ -62,6 +64,9 @@ const differentiators = [
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+  }
+  .diff-grid li {
+    list-style: none;
   }
   .diff-card {
     background: var(--bg-surface);

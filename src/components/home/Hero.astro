@@ -9,10 +9,10 @@ const { lang } = Astro.props;
 ---
 
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="hero-left">
-    <div class="hero-tag">
+    <div class="hero-tag" aria-hidden="true">
       <span class="hero-tag-dot"></span>
       {t(lang, "hero.tag")}
     </div>
@@ -23,12 +23,13 @@ const { lang } = Astro.props;
         {t(lang, "nav.contact")}
       </a>
       <a href={t(lang, "nav.services.href")} class="btn-secondary">
-        {t(lang, "hero.cta.secondary")} →
+        {t(lang, "hero.cta.secondary")}
+        <span aria-hidden="true"> →</span>
       </a>
     </div>
   </div>
 
-  <div class="hero-right">
+  <div class="hero-right" aria-hidden="true">
     <Terminal filename="centrarite.ts" />
   </div>
 </section>

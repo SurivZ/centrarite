@@ -81,9 +81,13 @@ const alternateLabel = lang === "es" ? "English" : "Español";
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href={lang === "es" ? "/es/" : "/en/"} class="footer-logo">
+        <a
+          href={lang === "es" ? "/es/" : "/en/"}
+          class="footer-logo"
+          aria-label="Centrarite — inicio"
+        >
           <Isotype width={28} height={28} />
-          <span class="footer-logo-name">Centrarite</span>
+          <span class="footer-logo-name" aria-hidden="true">Centrarite</span>
         </a>
         <p class="footer-tagline">{tagline}</p>
       </div>
@@ -97,7 +101,7 @@ const alternateLabel = lang === "es" ? "English" : "Español";
         {
           columns.map((col) => (
             <div class="footer-column">
-              <p class="footer-column-title">{col.title}</p>
+              <h3 class="footer-column-title">{col.title}</h3>
               <ul>
                 {col.links.map((link) => (
                   <li>
@@ -126,7 +130,11 @@ const alternateLabel = lang === "es" ? "English" : "Español";
     <div class="footer-bottom">
       <p class="footer-copyright">{copyright}</p>
       <div class="footer-lang">
-        <a href={alternateHref} class="footer-lang-switch">
+        <a
+          href={alternateHref}
+          class="footer-lang-switch"
+          hreflang={lang === "es" ? "en" : "es"}
+        >
           {alternateLabel}
         </a>
       </div>
@@ -198,6 +206,8 @@ const alternateLabel = lang === "es" ? "English" : "Español";
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
+    margin: 0 0 14px 0;
+    padding: 0;
   }
   ul {
     list-style: none;

@@ -2,7 +2,12 @@
 import AnimatedIsotype from "./icons/AnimatedIsotype.astro";
 ---
 
-<div class="loader-wrapper">
+<div
+  class="loader-wrapper"
+  role="status"
+  aria-live="polite"
+  aria-label="Cargando"
+>
   <AnimatedIsotype />
 </div>
 
@@ -23,11 +28,7 @@ import AnimatedIsotype from "./icons/AnimatedIsotype.astro";
 </style>
 
 <script>
-  function runLoop() {
-    const elements = document.querySelectorAll<HTMLElement>(
-      ".line, .node, .center",
-    );
-
+  function runLoop(elements: HTMLElement[]) {
     elements.forEach((el) => {
       const delay = parseInt(el.dataset.delay ?? "0");
       setTimeout(() => el.classList.add("visible"), delay);
@@ -36,15 +37,24 @@ import AnimatedIsotype from "./icons/AnimatedIsotype.astro";
     const maxDelay = 1150;
     const holdTime = 600;
 
-    [...elements].reverse().forEach((el, i) => {
+    [...elements].reverse().forEach((el) => {
       const delay = parseInt(el.dataset.delay ?? "0");
       const eraseDelay = maxDelay + holdTime + (maxDelay - delay);
       setTimeout(() => el.classList.remove("visible"), eraseDelay);
     });
 
     const totalCycle = maxDelay + holdTime + maxDelay + 400;
-    setTimeout(runLoop, totalCycle);
+
+    setTimeout(() => {
+      const loader = document.getElementById("page-loader");
+      if (loader && !loader.classList.contains("hidden")) {
+        runLoop(elements);
+      }
+    }, totalCycle);
   }
 
-  runLoop();
+  const elements = document.querySelectorAll<HTMLElement>(
+    ".line, .node, .center",
+  );
+  runLoop([...elements]);
 </script>

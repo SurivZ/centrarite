@@ -5,14 +5,14 @@ interface Props {
 const { filename = "centrarite.ts" } = Astro.props;
 ---
 
-<div class="terminal">
-  <div class="terminal-bar">
+<div class="terminal" role="img" aria-label={filename}>
+  <div class="terminal-bar" aria-hidden="true">
     <span class="terminal-dot"></span>
     <span class="terminal-dot"></span>
     <span class="terminal-dot"></span>
     <span class="terminal-title">{filename}</span>
   </div>
-  <div class="terminal-body" id="terminal-body"></div>
+  <div class="terminal-body" id="terminal-body" aria-hidden="true"></div>
 </div>
 
 <style>

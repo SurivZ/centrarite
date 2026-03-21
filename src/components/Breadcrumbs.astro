@@ -10,6 +10,22 @@ interface Props {
 
 const { crumbs } = Astro.props;
 const siteURL = "https://centrarite.com";
+
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: crumbs.map((crumb, i) => {
+    const item: Record<string, unknown> = {
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.label,
+    };
+    if (crumb.href) {
+      item.item = `${siteURL}${crumb.href}`;
+    }
+    return item;
+  }),
+};
 ---
 
 <nav aria-label="Breadcrumb" class="breadcrumbs">
@@ -18,7 +34,12 @@ const siteURL = "https://centrarite.com";
       crumbs.map((crumb, i) => (
         <li>
           {crumb.href && i < crumbs.length - 1 ? (
-            <a href={crumb.href}>{crumb.label}</a>
+            <>
+              <a href={crumb.href}>{crumb.label}</a>
+              <span class="breadcrumb-separator" aria-hidden="true">
+                /
+              </span>
+            </>
           ) : (
             <span aria-current="page">{crumb.label}</span>
           )}
@@ -31,16 +52,7 @@ const siteURL = "https://centrarite.com";
 <script
   type="application/ld+json"
   is:inline
-  set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: crumb.label,
-      ...(crumb.href ? { item: `${siteURL}${crumb.href}` } : {}),
-    })),
-  })}
+  set:html={JSON.stringify(schemaData)}
 />
 
 <style>
@@ -64,10 +76,10 @@ const siteURL = "https://centrarite.com";
     gap: 6px;
     font-size: 13px;
   }
-  li + li::before {
-    content: "/";
+  .breadcrumb-separator {
     color: var(--text-muted);
     font-size: 12px;
+    margin: 0 6px;
   }
   a {
     color: var(--text-muted);

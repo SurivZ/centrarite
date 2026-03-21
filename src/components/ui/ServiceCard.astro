@@ -16,7 +16,7 @@ const icons = {
 ---
 
 <a href={href} class="service-card">
-  <div class="service-icon">
+  <div class="service-icon" aria-hidden="true">
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -26,9 +26,11 @@ const icons = {
       set:html={icons[icon]}
     />
   </div>
-  <div class="service-name">{name}</div>
-  <div class="service-desc">{description}</div>
-  <div class="service-arrow">{cta} →</div>
+  <h3 class="service-name">{name}</h3>
+  <p class="service-desc">{description}</p>
+  <p class="service-arrow">
+    {cta}<span aria-hidden="true"> →</span>
+  </p>
 </a>
 
 <style>
@@ -50,7 +52,7 @@ const icons = {
   .service-card:hover {
     border-color: rgba(77, 159, 236, 0.35);
     transform: translateY(-3px);
-    background: rgba(13, 17, 23, 0.9);
+    background: var(--bg-elevated);
   }
   .service-icon {
     width: 44px;
