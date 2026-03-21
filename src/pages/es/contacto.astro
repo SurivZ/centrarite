@@ -1,0 +1,93 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ContactForm from "../../components/contact/ContactForm.astro";
+import ContactSidebar from "../../components/contact/ContactSidebar.astro";
+import { t } from "../../i18n";
+
+const lang = "es";
+---
+
+<Layout
+  lang={lang}
+  title="Contacto — Centrarite"
+  description="Cuéntanos tu proyecto y te respondemos en menos de 24 horas con una propuesta inicial sin compromiso."
+>
+  <main id="main-content">
+    <div class="container">
+      <Breadcrumbs
+        crumbs={[{ label: "Inicio", href: "/es/" }, { label: "Contacto" }]}
+      />
+
+      <header class="page-header">
+        <div class="section-tag" aria-hidden="true">
+          {t(lang, "contact.tag")}
+        </div>
+        <h1 set:html={t(lang, "contact.title")} />
+        <p class="page-subtitle">{t(lang, "contact.subtitle")}</p>
+      </header>
+
+      <div class="contact-layout">
+        <ContactForm lang={lang} />
+        <ContactSidebar lang={lang} />
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+  .page-header {
+    margin-bottom: 48px;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 14px;
+  }
+  h1 :global(span) {
+    color: var(--blue-main);
+  }
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 48px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    main {
+      padding: 100px 24px 60px;
+    }
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

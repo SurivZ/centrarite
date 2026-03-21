@@ -1,0 +1,454 @@
+---
+import { t, type Language } from "../../i18n";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+
+const privacyHref = lang === "es" ? "/es/privacidad/" : "/en/privacy/";
+
+const services = [
+  { value: "development", label: t(lang, "contact.form.service.development") },
+  { value: "consulting", label: t(lang, "contact.form.service.consulting") },
+  { value: "training", label: t(lang, "contact.form.service.training") },
+  {
+    value: "inventaurant",
+    label: t(lang, "contact.form.service.inventaurant"),
+  },
+  { value: "other", label: t(lang, "contact.form.service.other") },
+];
+---
+
+<div class="form-card">
+  <div
+    class="form-status success"
+    id="form-success"
+    aria-live="polite"
+    aria-hidden="true"
+  >
+    <p class="status-title">{t(lang, "contact.success.title")}</p>
+    <p class="status-desc">{t(lang, "contact.success.desc")}</p>
+  </div>
+
+  <div
+    class="form-status error"
+    id="form-error"
+    aria-live="assertive"
+    aria-hidden="true"
+  >
+    <p class="status-title">{t(lang, "contact.error.title")}</p>
+    <p class="status-desc">
+      {t(lang, "contact.error.desc")}
+      <a href={`mailto:${t(lang, "contact.info.email.value")}`}>
+        {t(lang, "contact.info.email.value")}
+      </a>
+    </p>
+  </div>
+
+  <form
+    id="contact-form"
+    action=""
+    method="POST"
+    novalidate
+    aria-label={t(lang, "contact.tag")}
+  >
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="name">
+          {t(lang, "contact.form.name")}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder={t(lang, "contact.form.name.placeholder")}
+          autocomplete="name"
+          required
+          aria-required="true"
+          aria-describedby="name-error"
+        />
+        <span
+          class="field-error"
+          id="name-error"
+          role="alert"
+          aria-hidden="true"></span>
+      </div>
+
+      <div class="form-group full">
+        <label for="email">
+          {t(lang, "contact.form.email")}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder={t(lang, "contact.form.email.placeholder")}
+          autocomplete="email"
+          required
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span
+          class="field-error"
+          id="email-error"
+          role="alert"
+          aria-hidden="true"></span>
+      </div>
+
+      <div class="form-group full">
+        <label for="service">
+          {t(lang, "contact.form.service")}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <select
+          id="service"
+          name="service"
+          required
+          aria-required="true"
+          aria-describedby="service-error"
+        >
+          <option value="" disabled selected>
+            {t(lang, "contact.form.service.placeholder")}
+          </option>
+          {services.map((s) => <option value={s.value}>{s.label}</option>)}
+        </select>
+        <span
+          class="field-error"
+          id="service-error"
+          role="alert"
+          aria-hidden="true"></span>
+      </div>
+
+      <div class="form-group full">
+        <label for="message">
+          {t(lang, "contact.form.message")}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder={t(lang, "contact.form.message.placeholder")}
+          required
+          aria-required="true"
+          aria-describedby="message-error"></textarea>
+        <span
+          class="field-error"
+          id="message-error"
+          role="alert"
+          aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <p class="form-note">
+        {t(lang, "contact.form.note")}
+        <a href={privacyHref}>{t(lang, "contact.form.note.link")}</a>.
+        {t(lang, "contact.form.note.suffix")}
+      </p>
+      <button type="submit" class="btn-submit" id="form-submit">
+        <span class="btn-label">{t(lang, "contact.form.submit")}</span>
+        <span class="btn-loading" aria-hidden="true" hidden>
+          <span class="spinner"></span>
+        </span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<style>
+  .form-card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.12);
+    border-radius: 20px;
+    padding: 40px;
+  }
+  .form-status {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-status[aria-hidden="false"] {
+    display: flex;
+  }
+  .form-status.success {
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+  }
+  .form-status.error {
+    background: rgba(226, 75, 74, 0.08);
+    border: 1px solid rgba(226, 75, 74, 0.2);
+  }
+  .status-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .status-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .status-desc a {
+    color: var(--blue-main);
+    text-decoration: none;
+  }
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+  }
+  .required {
+    color: var(--blue-main);
+    margin-left: 2px;
+  }
+  input,
+  select,
+  textarea {
+    background: var(--bg-elevated);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--text-primary);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--blue-main);
+    box-shadow: 0 0 0 3px rgba(77, 159, 236, 0.12);
+  }
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: #e24b4a;
+    box-shadow: 0 0 0 3px rgba(226, 75, 74, 0.1);
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%236b8fad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  select option {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+  textarea {
+    resize: none;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+  .field-error {
+    font-size: 12px;
+    color: #e24b4a;
+    display: none;
+  }
+  .field-error[aria-hidden="false"] {
+    display: block;
+  }
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .form-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+  .form-note a {
+    color: var(--blue-main);
+    text-decoration: none;
+  }
+  .form-note a:hover {
+    color: var(--blue-accent);
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cta-text);
+    background: var(--blue-main);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-submit:hover:not(:disabled) {
+    background: var(--blue-accent);
+    transform: translateY(-1px);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(13, 17, 23, 0.3);
+    border-top-color: #0d1117;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const submitBtn = document.getElementById("form-submit") as HTMLButtonElement;
+  const successEl = document.getElementById("form-success");
+  const errorEl = document.getElementById("form-error");
+
+  const fields = ["name", "email", "service", "message"];
+
+  function showError(fieldId: string, message: string) {
+    const input = document.getElementById(fieldId) as HTMLInputElement;
+    const error = document.getElementById(`${fieldId}-error`);
+    if (input) input.setAttribute("aria-invalid", "true");
+    if (error) {
+      error.textContent = message;
+      error.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  function clearError(fieldId: string) {
+    const input = document.getElementById(fieldId) as HTMLInputElement;
+    const error = document.getElementById(`${fieldId}-error`);
+    if (input) input.removeAttribute("aria-invalid");
+    if (error) {
+      error.textContent = "";
+      error.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function setLoading(loading: boolean) {
+    const label = submitBtn.querySelector(".btn-label") as HTMLElement;
+    const spinner = submitBtn.querySelector(".btn-loading") as HTMLElement;
+    submitBtn.disabled = loading;
+    if (loading) {
+      label.hidden = true;
+      spinner.hidden = false;
+    } else {
+      label.hidden = false;
+      spinner.hidden = true;
+    }
+  }
+
+  fields.forEach((fieldId) => {
+    const input = document.getElementById(fieldId);
+    input?.addEventListener("blur", () => {
+      const value = (
+        input as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      ).value.trim();
+      if (!value) {
+        showError(
+          fieldId,
+          input.getAttribute("aria-required")
+            ? "Este campo es obligatorio"
+            : "",
+        );
+      } else if (
+        fieldId === "email" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      ) {
+        showError(fieldId, "Introduce un correo electrónico válido");
+      } else {
+        clearError(fieldId);
+      }
+    });
+    input?.addEventListener("input", () => clearError(fieldId));
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    let valid = true;
+    fields.forEach((fieldId) => {
+      const input = document.getElementById(fieldId) as HTMLInputElement;
+      const value = input?.value.trim();
+      if (!value) {
+        showError(fieldId, "Este campo es obligatorio");
+        valid = false;
+      } else if (
+        fieldId === "email" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      ) {
+        showError(fieldId, "Introduce un correo electrónico válido");
+        valid = false;
+      }
+    });
+
+    if (!valid) return;
+
+    setLoading(true);
+    successEl?.setAttribute("aria-hidden", "true");
+    errorEl?.setAttribute("aria-hidden", "true");
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.ok) {
+        form.reset();
+        successEl?.setAttribute("aria-hidden", "false");
+        successEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        errorEl?.setAttribute("aria-hidden", "false");
+      }
+    } catch {
+      errorEl?.setAttribute("aria-hidden", "false");
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>

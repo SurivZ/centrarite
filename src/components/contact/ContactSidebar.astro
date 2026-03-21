@@ -1,0 +1,182 @@
+---
+import { t, type Language } from "../../i18n";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+
+const emailValue = t(lang, "contact.info.email.value");
+
+const differentiators = [
+  {
+    title: t(lang, "contact.diff.1.title"),
+    desc: t(lang, "contact.diff.1.desc"),
+  },
+  {
+    title: t(lang, "contact.diff.2.title"),
+    desc: t(lang, "contact.diff.2.desc"),
+  },
+  {
+    title: t(lang, "contact.diff.3.title"),
+    desc: t(lang, "contact.diff.3.desc"),
+  },
+];
+---
+
+<aside class="contact-sidebar" aria-label={t(lang, "contact.info.title")}>
+  <div class="contact-info-card">
+    <p class="contact-info-title">{t(lang, "contact.info.title")}</p>
+
+    <div class="contact-item">
+      <span class="contact-item-label">
+        {t(lang, "contact.info.email.label")}
+      </span>
+      <a href={`mailto:${emailValue}`} class="contact-item-value">
+        {emailValue}
+      </a>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="contact-item">
+      <span class="contact-item-label">
+        {t(lang, "contact.info.linkedin.label")}
+      </span>
+      <a
+        href="https://linkedin.com/in/SurivZ"
+        class="contact-item-value"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === "es"
+          ? "LinkedIn — abre en nueva pestaña"
+          : "LinkedIn — opens in new tab"}
+      >
+        linkedin.com/in/SurivZ
+      </a>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="contact-item">
+      <span class="contact-item-label">
+        {t(lang, "contact.info.github.label")}
+      </span>
+      <a
+        href="https://github.com/SurivZ"
+        class="contact-item-value"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === "es"
+          ? "GitHub — abre en nueva pestaña"
+          : "GitHub — opens in new tab"}
+      >
+        github.com/SurivZ
+      </a>
+    </div>
+  </div>
+
+  <div class="diff-card">
+    <ul role="list">
+      {
+        differentiators.map((d) => (
+          <li class="diff-item">
+            <span class="diff-dot" aria-hidden="true" />
+            <div>
+              <p class="diff-text-title">{d.title}</p>
+              <p class="diff-text-desc">{d.desc}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</aside>
+
+<style>
+  .contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .contact-info-card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.12);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-info-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .contact-item-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .contact-item-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a.contact-item-value:hover {
+    color: var(--blue-accent);
+  }
+  .divider {
+    height: 1px;
+    background: rgba(77, 159, 236, 0.1);
+  }
+  .diff-card {
+    flex: 1;
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.12);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .diff-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .diff-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .diff-text-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .diff-text-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+</style>

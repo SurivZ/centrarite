@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import TeamSection from "../../components/about/TeamSection.astro";
+import WorkSection from "../../components/about/WorkSection.astro";
+import { t } from "../../i18n";
+
+const lang = "en";
+---
+
+<Layout
+  lang={lang}
+  title="About us — Centrarite"
+  description="We are two people with a clear vision: build software that solves real problems, with the precision and honesty every project deserves."
+>
+  <main id="main-content">
+    <div class="container">
+      <Breadcrumbs
+        crumbs={[{ label: "Home", href: "/en/" }, { label: "About us" }]}
+      />
+
+      <header class="page-header">
+        <div class="section-tag" aria-hidden="true">{t(lang, "about.tag")}</div>
+        <h1 set:html={t(lang, "about.title")} />
+        <p class="page-subtitle">{t(lang, "about.subtitle")}</p>
+      </header>
+
+      <TeamSection lang={lang} />
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <WorkSection lang={lang} />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 48px 80px;
+  }
+  .page-header {
+    margin-bottom: 64px;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 14px;
+  }
+  h1 :global(span) {
+    color: var(--blue-main);
+  }
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, rgba(77, 159, 236, 0.2), transparent);
+    margin: 64px 0;
+  }
+  @media (max-width: 768px) {
+    main {
+      padding: 100px 24px 60px;
+    }
+  }
+</style>

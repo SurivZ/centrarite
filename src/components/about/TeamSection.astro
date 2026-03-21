@@ -1,0 +1,313 @@
+---
+import { t, type Language } from "../../i18n";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+
+const linkedinIcon = `<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>`;
+const githubIcon = `<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>`;
+---
+
+<section aria-labelledby="team-heading">
+  <h2 id="team-heading" class="section-heading">
+    {t(lang, "about.team.heading")}
+  </h2>
+
+  <ul class="team-grid" role="list">
+    <li class="team-card">
+      <div class="team-avatar" aria-hidden="true">DS</div>
+      <div class="team-meta">
+        <p class="team-name">David Serrano</p>
+        <span class="team-role">
+          {t(lang, "about.team.david.role")}
+        </span>
+      </div>
+      <p class="team-desc">
+        {t(lang, "about.team.david.desc")}
+      </p>
+      <div class="team-links">
+        <a
+          href="https://linkedin.com/in/SurivZ"
+          class="team-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t(lang, "about.team.linkedin.newtab")}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+            set:html={linkedinIcon}
+          />
+          {t(lang, "about.team.linkedin")}
+        </a>
+        <a
+          href="https://github.com/SurivZ"
+          class="team-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t(lang, "about.team.github.newtab")}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+            set:html={githubIcon}
+          />
+          {t(lang, "about.team.github")}
+        </a>
+      </div>
+    </li>
+
+    <li class="team-card">
+      <div class="team-avatar" aria-hidden="true">ZF</div>
+      <div class="team-meta">
+        <p class="team-name">Zebastian Fernandez</p>
+        <span class="team-role">
+          {t(lang, "about.team.zebastian.role")}
+        </span>
+      </div>
+      <p class="team-desc">
+        {t(lang, "about.team.zebastian.desc")}
+      </p>
+      <div class="team-links">
+        <a
+          href="#"
+          class="team-link"
+          aria-label={t(lang, "about.team.linkedin.newtab")}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+            set:html={linkedinIcon}
+          />
+          {t(lang, "about.team.linkedin")}
+        </a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="company-row">
+    <span class="company-label" id="company-label">
+      {t(lang, "about.company.label")}
+    </span>
+    <div class="company-links" role="group" aria-labelledby="company-label">
+      <a
+        href="#"
+        class="company-link"
+        aria-label={`Centrarite ${t(lang, "about.team.linkedin.newtab")}`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+          set:html={linkedinIcon}
+        />
+        {t(lang, "about.team.linkedin")}
+      </a>
+      <a
+        href="#"
+        class="company-link"
+        aria-label={`Centrarite ${t(lang, "about.team.github.newtab")}`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+          set:html={githubIcon}
+        />
+        {t(lang, "about.team.github")}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 28px;
+  }
+  .team-card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.12);
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: border-color 0.2s;
+  }
+  .team-card:hover {
+    border-color: rgba(77, 159, 236, 0.3);
+  }
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      rgba(77, 159, 236, 0.2),
+      rgba(29, 111, 191, 0.1)
+    );
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--blue-accent);
+    flex-shrink: 0;
+  }
+  .team-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .team-role {
+    display: inline-flex;
+    padding: 3px 10px;
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--blue-accent);
+    letter-spacing: 0.04em;
+    width: fit-content;
+  }
+  .team-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    flex: 1;
+  }
+  .team-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .team-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(77, 159, 236, 0.06);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .team-link:hover {
+    color: var(--blue-accent);
+    border-color: rgba(77, 159, 236, 0.3);
+    background: rgba(77, 159, 236, 0.1);
+  }
+  .team-link svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  .company-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .company-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .company-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .company-link:hover {
+    color: var(--blue-accent);
+    border-color: rgba(77, 159, 236, 0.3);
+  }
+  .company-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
