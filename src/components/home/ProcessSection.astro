@@ -1,0 +1,154 @@
+---
+import { t, type Language } from "../../i18n";
+import SectionTag from "../ui/SectionTag.astro";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+
+const steps = [
+  {
+    num: "01",
+    title: t(lang, "process.1.title"),
+    desc: t(lang, "process.1.desc"),
+  },
+  {
+    num: "02",
+    title: t(lang, "process.2.title"),
+    desc: t(lang, "process.2.desc"),
+  },
+  {
+    num: "03",
+    title: t(lang, "process.3.title"),
+    desc: t(lang, "process.3.desc"),
+  },
+  {
+    num: "04",
+    title: t(lang, "process.4.title"),
+    desc: t(lang, "process.4.desc"),
+  },
+];
+---
+
+<section class="section" id="process">
+  <SectionTag label={t(lang, "section.process.tag")} />
+  <h2 class="section-title" set:html={t(lang, "section.process.title")} />
+  <p class="section-subtitle">{t(lang, "section.process.subtitle")}</p>
+
+  <div class="process-steps">
+    {
+      steps.map((s) => (
+        <div class="process-step">
+          <div class="process-num">{s.num}</div>
+          <div class="process-name">{s.title}</div>
+          <p class="process-desc">{s.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 96px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .section-title :global(span) {
+    color: var(--blue-main);
+  }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(77, 159, 236, 0.3),
+      transparent
+    );
+  }
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 0 16px;
+    position: relative;
+  }
+  .process-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue-accent);
+    position: relative;
+    z-index: 1;
+  }
+  .process-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .process-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  @media (max-width: 768px) {
+    .section {
+      padding: 64px 24px;
+    }
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .process-steps::before {
+      display: none;
+    }
+    .process-step {
+      align-items: flex-start;
+      text-align: left;
+      flex-direction: row;
+      gap: 16px;
+    }
+    .process-num {
+      flex-shrink: 0;
+    }
+  }
+</style>

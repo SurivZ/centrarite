@@ -1,0 +1,129 @@
+---
+import { t, type Language } from "../../i18n";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+---
+
+<div class="cta-final">
+  <div class="cta-final-box">
+    <h2 class="cta-final-title" set:html={t(lang, "cta.final.title")} />
+    <p class="cta-final-desc">{t(lang, "cta.final.desc")}</p>
+    <div class="cta-actions">
+      <a href={t(lang, "nav.contact.href")} class="btn-primary">
+        {t(lang, "nav.contact")}
+      </a>
+      <a href={t(lang, "nav.services.href")} class="btn-secondary">
+        {t(lang, "hero.cta.secondary")} →
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cta-final {
+    padding: 96px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .cta-final-box {
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.15);
+    border-radius: 24px;
+    padding: 64px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-final-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(77, 159, 236, 0.4),
+      transparent
+    );
+  }
+  .cta-final-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+  .cta-final-title :global(span) {
+    color: var(--blue-main);
+  }
+  .cta-final-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cta-text);
+    background: var(--blue-main);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+  }
+  .btn-primary:hover {
+    background: var(--blue-accent);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      transform 0.15s;
+  }
+  .btn-secondary:hover {
+    color: var(--blue-accent);
+    background: rgba(77, 159, 236, 0.14);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 768px) {
+    .cta-final {
+      padding: 64px 24px;
+    }
+    .cta-final-box {
+      padding: 40px 24px;
+    }
+  }
+</style>

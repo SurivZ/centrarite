@@ -1,5 +1,5 @@
 ---
-import { t, type Language } from "../i18n";
+import { t, getAlternateRoute, type Language } from "../i18n";
 import Isotype from "./icons/Isotype.astro";
 
 interface Props {
@@ -41,6 +41,8 @@ const ctaHref = t(lang, "nav.contact.href");
 const ctaLabel = t(lang, "nav.contact");
 const openMenu = t(lang, "nav.open-menu");
 const toggleThemeLabel = t(lang, "nav.toggle-theme");
+const esHref = getAlternateRoute(currentPath, "es");
+const enHref = getAlternateRoute(currentPath, "en");
 ---
 
 <nav>
@@ -138,14 +140,10 @@ const toggleThemeLabel = t(lang, "nav.toggle-theme");
 
   <div class="nav-right">
     <div class="lang-selector">
-      <a
-        href={currentPath.replace(`/${lang}/`, "/es/")}
-        class={lang === "es" ? "active" : ""}>ES</a
-      >
-      <a
-        href={currentPath.replace(`/${lang}/`, "/en/")}
-        class={lang === "en" ? "active" : ""}>EN</a
-      >
+      <div class="lang-selector">
+        <a href={esHref} class={lang === "es" ? "active" : ""}>ES</a>
+        <a href={enHref} class={lang === "en" ? "active" : ""}>EN</a>
+      </div>
     </div>
     <button
       class="theme-toggle"
@@ -212,14 +210,10 @@ const toggleThemeLabel = t(lang, "nav.toggle-theme");
 
     <div class="nav-mobile-bottom">
       <div class="lang-selector">
-        <a
-          href={currentPath.replace(`/${lang}/`, "/es/")}
-          class={lang === "es" ? "active" : ""}>ES</a
-        >
-        <a
-          href={currentPath.replace(`/${lang}/`, "/en/")}
-          class={lang === "en" ? "active" : ""}>EN</a
-        >
+        <div class="lang-selector">
+          <a href={esHref} class={lang === "es" ? "active" : ""}>ES</a>
+          <a href={enHref} class={lang === "en" ? "active" : ""}>EN</a>
+        </div>
       </div>
       <button
         class="theme-toggle"

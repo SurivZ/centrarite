@@ -1,0 +1,80 @@
+---
+import { t, type Language } from "../../i18n";
+import SectionTag from "../ui/SectionTag.astro";
+import ServiceCard from "../ui/ServiceCard.astro";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+---
+
+<section class="section" id="services">
+  <SectionTag label={t(lang, "section.services.tag")} />
+  <h2 class="section-title" set:html={t(lang, "section.services.title")} />
+  <p class="section-subtitle">{t(lang, "section.services.subtitle")}</p>
+
+  <div class="services-grid">
+    <ServiceCard
+      name={t(lang, "nav.development")}
+      description={t(lang, "section.services.development.desc")}
+      href={t(lang, "nav.development.href")}
+      cta={t(lang, "section.learn-more")}
+      icon="code"
+    />
+    <ServiceCard
+      name={t(lang, "nav.consulting")}
+      description={t(lang, "section.services.consulting.desc")}
+      href={t(lang, "nav.consulting.href")}
+      cta={t(lang, "section.learn-more")}
+      icon="consulting"
+    />
+    <ServiceCard
+      name={t(lang, "nav.training")}
+      description={t(lang, "section.services.training.desc")}
+      href={t(lang, "nav.training.href")}
+      cta={t(lang, "section.learn-more")}
+      icon="training"
+    />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 96px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .section-title :global(span) {
+    color: var(--blue-main);
+  }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .section {
+      padding: 64px 24px;
+    }
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

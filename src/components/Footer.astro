@@ -1,12 +1,13 @@
 ---
-import { t, type Language } from "../i18n";
+import { t, getAlternateRoute, type Language } from "../i18n";
 import Isotype from "./icons/Isotype.astro";
 
 interface Props {
   lang: Language;
+  currentPath: string;
 }
 
-const { lang } = Astro.props;
+const { lang, currentPath } = Astro.props;
 
 const currentYear = new Date().getFullYear();
 
@@ -70,6 +71,10 @@ const copyright =
   lang === "es"
     ? `© ${currentYear} Centrarite. Todos los derechos reservados.`
     : `© ${currentYear} Centrarite. All rights reserved.`;
+
+const alternateLang = lang === "es" ? "en" : "es";
+const alternateHref = getAlternateRoute(currentPath, alternateLang);
+const alternateLabel = lang === "es" ? "English" : "Español";
 ---
 
 <footer>
@@ -121,8 +126,8 @@ const copyright =
     <div class="footer-bottom">
       <p class="footer-copyright">{copyright}</p>
       <div class="footer-lang">
-        <a href={lang === "es" ? "/en/" : "/es/"} class="footer-lang-switch">
-          {lang === "es" ? "English" : "Español"}
+        <a href={alternateHref} class="footer-lang-switch">
+          {alternateLabel}
         </a>
       </div>
     </div>

@@ -1,0 +1,244 @@
+---
+interface Props {
+  filename?: string;
+}
+const { filename = "centrarite.ts" } = Astro.props;
+---
+
+<div class="terminal">
+  <div class="terminal-bar">
+    <span class="terminal-dot"></span>
+    <span class="terminal-dot"></span>
+    <span class="terminal-dot"></span>
+    <span class="terminal-title">{filename}</span>
+  </div>
+  <div class="terminal-body" id="terminal-body"></div>
+</div>
+
+<style>
+  .terminal {
+    background: var(--bg-surface);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(77, 159, 236, 0.05);
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid rgba(77, 159, 236, 0.1);
+  }
+  .terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .terminal-dot:nth-child(1) {
+    background: #ff5f57;
+  }
+  .terminal-dot:nth-child(2) {
+    background: #febc2e;
+  }
+  .terminal-dot:nth-child(3) {
+    background: #28c840;
+  }
+  .terminal-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 8px;
+  }
+  .terminal-body {
+    padding: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 260px;
+  }
+  :global(.t-comment) {
+    color: #4d6a82;
+  }
+  :global(.t-keyword) {
+    color: #7bc8f6;
+  }
+  :global(.t-fn) {
+    color: #b8e2fb;
+  }
+  :global(.t-string) {
+    color: #4d9fec;
+  }
+  :global(.t-plain) {
+    color: var(--text-secondary);
+  }
+  :global(.t-cursor) {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--blue-accent);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const lines = [
+    { type: "comment", text: "// Centrarite — Software Engineering" },
+    { type: "blank" },
+    {
+      type: "code",
+      parts: [
+        { c: "t-keyword", t: "import" },
+        { c: "t-plain", t: " { " },
+        { c: "t-fn", t: "build" },
+        { c: "t-plain", t: ", " },
+        { c: "t-fn", t: "deploy" },
+        { c: "t-plain", t: ", " },
+        { c: "t-fn", t: "scale" },
+        { c: "t-plain", t: " } " },
+        { c: "t-keyword", t: "from" },
+        { c: "t-string", t: " 'centrarite'" },
+      ],
+    },
+    { type: "blank" },
+    {
+      type: "code",
+      parts: [
+        { c: "t-keyword", t: "const" },
+        { c: "t-plain", t: " project = " },
+        { c: "t-keyword", t: "await" },
+        { c: "t-plain", t: " " },
+        { c: "t-fn", t: "build" },
+        { c: "t-plain", t: "({" },
+      ],
+    },
+    {
+      type: "code",
+      parts: [
+        { c: "t-plain", t: "  client: " },
+        { c: "t-string", t: '"your-company"' },
+        { c: "t-plain", t: "," },
+      ],
+    },
+    {
+      type: "code",
+      parts: [
+        { c: "t-plain", t: "  quality: " },
+        { c: "t-string", t: '"enterprise"' },
+        { c: "t-plain", t: "," },
+      ],
+    },
+    {
+      type: "code",
+      parts: [
+        { c: "t-plain", t: "  support: " },
+        { c: "t-keyword", t: "true" },
+        { c: "t-plain", t: "," },
+      ],
+    },
+    {
+      type: "code",
+      parts: [
+        { c: "t-plain", t: "  scalable: " },
+        { c: "t-keyword", t: "true" },
+      ],
+    },
+    { type: "code", parts: [{ c: "t-plain", t: "})" }] },
+    { type: "blank" },
+    {
+      type: "code",
+      parts: [
+        { c: "t-keyword", t: "await" },
+        { c: "t-plain", t: " " },
+        { c: "t-fn", t: "deploy" },
+        { c: "t-plain", t: "(project)" },
+      ],
+    },
+    {
+      type: "code",
+      parts: [
+        { c: "t-fn", t: "scale" },
+        { c: "t-plain", t: "(project, { target: " },
+        { c: "t-string", t: '"production"' },
+        { c: "t-plain", t: " })" },
+      ],
+    },
+  ];
+
+  const body = document.getElementById("terminal-body");
+  let lineIndex = 0;
+  let charIndex = 0;
+  let currentLineEl: HTMLElement | null = null;
+
+  function typeNextChar() {
+    if (lineIndex >= lines.length) {
+      const cursor = document.createElement("span");
+      cursor.className = "t-cursor";
+      body?.appendChild(cursor);
+      return;
+    }
+
+    const line = lines[lineIndex];
+
+    if (line.type === "blank" || line.type === "comment") {
+      const div = document.createElement("div");
+      if (line.type === "comment") {
+        div.innerHTML = `<span class="t-comment">${line.text}</span>`;
+      } else {
+        div.innerHTML = "&nbsp;";
+      }
+      body?.appendChild(div);
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeNextChar, line.type === "blank" ? 80 : 40);
+      return;
+    }
+
+    if (!currentLineEl) {
+      currentLineEl = document.createElement("div");
+      body?.appendChild(currentLineEl);
+    }
+
+    const parts = line.parts!;
+    const totalChars = parts.reduce(
+      (a: number, p: { t: string }) => a + p.t.length,
+      0,
+    );
+
+    let remaining = charIndex + 1;
+    let html = "";
+    for (const part of parts) {
+      if (remaining <= 0) break;
+      const slice = part.t.slice(0, remaining);
+      html += `<span class="${part.c}">${slice}</span>`;
+      remaining -= part.t.length;
+    }
+    if (currentLineEl) currentLineEl.innerHTML = html;
+
+    charIndex++;
+
+    if (charIndex >= totalChars) {
+      lineIndex++;
+      charIndex = 0;
+      currentLineEl = null;
+      setTimeout(typeNextChar, 120);
+    } else {
+      setTimeout(typeNextChar, 28);
+    }
+  }
+
+  setTimeout(typeNextChar, 800);
+</script>

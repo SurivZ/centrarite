@@ -25,5 +25,51 @@
   "footer.company": "Empresa",
   "footer.contact": "Contacto",
   "footer.privacy": "Política de privacidad",
-  "footer.privacy.href": "/es/privacidad/"
+  "footer.privacy.href": "/es/privacidad/",
+
+  "hero.tag": "Desarrollo · Consultoría · Capacitaciones",
+  "hero.title": "Ingeniería de software que <span>escala contigo</span>",
+  "hero.description": "Desarrollamos software a la medida, ofrecemos consultoría técnica y capacitaciones, y construimos nuestros propios productos. Todo con el mismo estándar de ingeniería.",
+  "hero.cta.secondary": "Ver servicios",
+
+  "section.services.tag": "Servicios",
+  "section.services.title": "Lo que <span>construimos</span> para ti",
+  "section.services.subtitle": "Desde la arquitectura inicial hasta el mantenimiento post-lanzamiento, cubrimos cada etapa del ciclo de vida del software.",
+  "section.services.development.desc": "Software personalizado diseñado para los procesos y necesidades específicas de tu empresa.",
+  "section.services.consulting.desc": "Orientación técnica y estratégica para tomar mejores decisiones tecnológicas en tu organización.",
+  "section.services.training.desc": "Formación técnica práctica para equipos que quieren trabajar mejor con tecnología.",
+  "section.learn-more": "Conocer más",
+
+  "section.products.tag": "Productos",
+  "section.products.title": "Software que ya <span>está listo</span>",
+  "section.products.subtitle": "También desarrollamos nuestros propios productos. Soluciones listas para usar, sin inversión en desarrollo personalizado.",
+  "section.products.status": "En desarrollo",
+  "section.products.inventaurant.desc": "Sistema de gestión de inventario diseñado específicamente para restaurantes. Control de insumos, mermas, proveedores y costos en un solo lugar.",
+
+  "section.why.tag": "Por qué Centrarite",
+  "section.why.title": "Ingeniería sin <span>concesiones</span>",
+  "section.why.subtitle": "No somos la opción más barata ni la más grande. Somos la opción más honesta.",
+  "diff.1.title": "Ingeniería sin atajos",
+  "diff.1.desc": "Cada línea de código está pensada para ser mantenida, extendida y entendida. No entregamos software que funciona hoy y duele mañana.",
+  "diff.2.title": "Transparencia total",
+  "diff.2.desc": "Sabes en qué estamos, cuánto va a costar y cuándo va a estar listo. Sin letra pequeña, sin sorpresas al final del proyecto.",
+  "diff.3.title": "Comprometidos más allá de la entrega",
+  "diff.3.desc": "Cumplimos los plazos y seguimos ahí cuando el software está en producción. Tu éxito después del lanzamiento también es nuestra responsabilidad.",
+  "diff.4.title": "Atención que escala contigo",
+  "diff.4.desc": "Somos un equipo pequeño por elección. Quien diseña tu solución es quien la construye y quien responde tus preguntas.",
+
+  "section.process.tag": "Proceso",
+  "section.process.title": "Cómo es <span>trabajar</span> con nosotros",
+  "section.process.subtitle": "Un proceso claro de principio a fin, sin sorpresas ni pasos innecesarios.",
+  "process.1.title": "Primera llamada",
+  "process.1.desc": "Entendemos tu problema, tu contexto y lo que necesitas lograr.",
+  "process.2.title": "Propuesta",
+  "process.2.desc": "Diseñamos la solución y presentamos un plan claro con alcance, tiempos y costos.",
+  "process.3.title": "Desarrollo",
+  "process.3.desc": "Construimos con entregas incrementales y comunicación constante.",
+  "process.4.title": "Entrega y soporte",
+  "process.4.desc": "Desplegamos, capacitamos y seguimos disponibles después del lanzamiento.",
+
+  "cta.final.title": "¿Listo para construir algo <span>que dure</span>?",
+  "cta.final.desc": "Cuéntanos tu proyecto y te respondemos en menos de 24 horas con una propuesta inicial sin compromiso."
 }

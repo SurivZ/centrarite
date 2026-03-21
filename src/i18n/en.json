@@ -25,5 +25,51 @@
   "footer.company": "Company",
   "footer.contact": "Contact",
   "footer.privacy": "Privacy policy",
-  "footer.privacy.href": "/en/privacy/"
+  "footer.privacy.href": "/en/privacy/",
+
+  "hero.tag": "Development · Consulting · Training",
+  "hero.title": "Software engineering that <span>scales with you</span>",
+  "hero.description": "We build custom software, offer technical consulting and training, and develop our own products. All to the same engineering standard.",
+  "hero.cta.secondary": "See services",
+
+  "section.services.tag": "Services",
+  "section.services.title": "What we <span>build</span> for you",
+  "section.services.subtitle": "From initial architecture to post-launch maintenance, we cover every stage of the software lifecycle.",
+  "section.services.development.desc": "Custom software designed for your company's specific processes and needs.",
+  "section.services.consulting.desc": "Technical and strategic guidance to make better technology decisions in your organization.",
+  "section.services.training.desc": "Practical technical training for teams that want to work better with technology.",
+  "section.learn-more": "Learn more",
+
+  "section.products.tag": "Products",
+  "section.products.title": "Software that's already <span>ready</span>",
+  "section.products.subtitle": "We also build our own products. Ready-to-use solutions without custom development investment.",
+  "section.products.status": "In development",
+  "section.products.inventaurant.desc": "Inventory management system designed specifically for restaurants. Track supplies, waste, suppliers and costs in one place.",
+
+  "section.why.tag": "Why Centrarite",
+  "section.why.title": "Engineering without <span>compromise</span>",
+  "section.why.subtitle": "We are not the cheapest option or the largest. We are the most honest.",
+  "diff.1.title": "Engineering without shortcuts",
+  "diff.1.desc": "Every line of code is built to be maintained, extended, and understood. We don't deliver software that works today and hurts tomorrow.",
+  "diff.2.title": "Full transparency",
+  "diff.2.desc": "You know what we're working on, what it will cost, and when it will be ready. No fine print, no surprises at the end.",
+  "diff.3.title": "Committed beyond delivery",
+  "diff.3.desc": "We meet deadlines and stay with you once the software is in production. Your success after launch is our responsibility too.",
+  "diff.4.title": "Attention that scales with you",
+  "diff.4.desc": "We're a small team by choice. The person who designs your solution is the one who builds it and answers your questions.",
+
+  "section.process.tag": "Process",
+  "section.process.title": "What it's like to <span>work</span> with us",
+  "section.process.subtitle": "A clear process from start to finish, with no surprises or unnecessary steps.",
+  "process.1.title": "First call",
+  "process.1.desc": "We understand your problem, your context, and what you need to achieve.",
+  "process.2.title": "Proposal",
+  "process.2.desc": "We design the solution and present a clear plan with scope, timeline and costs.",
+  "process.3.title": "Development",
+  "process.3.desc": "We build with incremental deliveries and constant communication.",
+  "process.4.title": "Delivery and support",
+  "process.4.desc": "We deploy, train your team, and stay available after launch.",
+
+  "cta.final.title": "Ready to build something <span>that lasts</span>?",
+  "cta.final.desc": "Tell us about your project and we'll get back to you within 24 hours with an initial proposal, no strings attached."
 }

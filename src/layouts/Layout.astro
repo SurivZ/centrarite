@@ -87,7 +87,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </div>
     <Navbar lang={lang} currentPath={Astro.url.pathname} />
     <slot />
-    <Footer lang={lang} />
+    <Footer lang={lang} currentPath={Astro.url.pathname} />
   </body>
 </html>
 

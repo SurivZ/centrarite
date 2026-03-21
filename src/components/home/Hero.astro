@@ -1,0 +1,195 @@
+---
+import { t, type Language } from "../../i18n";
+import Terminal from "../ui/Terminal.astro";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      {t(lang, "hero.tag")}
+    </div>
+    <h1 set:html={t(lang, "hero.title")} />
+    <p class="hero-desc">{t(lang, "hero.description")}</p>
+    <div class="hero-actions">
+      <a href={t(lang, "nav.contact.href")} class="btn-primary">
+        {t(lang, "nav.contact")}
+      </a>
+      <a href={t(lang, "nav.services.href")} class="btn-secondary">
+        {t(lang, "hero.cta.secondary")} →
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <Terminal filename="centrarite.ts" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 70% 50% at 30% 20%,
+        rgba(29, 111, 191, 0.14) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 40% 40% at 80% 80%,
+        rgba(77, 159, 236, 0.06) 0%,
+        transparent 60%
+      );
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      rgba(77, 159, 236, 0.07) 1px,
+      transparent 1px
+    );
+    background-size: 40px 40px;
+    mask-image: radial-gradient(
+      ellipse 80% 80% at 30% 30%,
+      black 10%,
+      transparent 70%
+    );
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(77, 159, 236, 0.1);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 20px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.8);
+    }
+  }
+  h1 {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+  h1 :global(span) {
+    color: var(--blue-main);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 460px;
+    margin-bottom: 36px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cta-text);
+    background: var(--blue-main);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+  }
+  .btn-primary:hover {
+    background: var(--blue-accent);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(77, 159, 236, 0.08);
+    border: 1px solid rgba(77, 159, 236, 0.2);
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      transform 0.15s;
+  }
+  .btn-secondary:hover {
+    color: var(--blue-accent);
+    background: rgba(77, 159, 236, 0.14);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 100px 24px 60px;
+      min-height: auto;
+    }
+    .hero-right {
+      display: none;
+    }
+  }
+</style>

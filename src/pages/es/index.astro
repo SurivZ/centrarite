@@ -1,13 +1,37 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/home/Hero.astro";
+import ServicesSection from "../../components/home/ServicesSection.astro";
+import ProductSection from "../../components/home/ProductSection.astro";
+import DifferentiatorsSection from "../../components/home/DifferentiatorsSection.astro";
+import ProcessSection from "../../components/home/ProcessSection.astro";
+import FinalCTA from "../../components/home/FinalCTA.astro";
+
+const lang = "es";
 ---
 
 <Layout
-  lang="es"
+  lang={lang}
   title="Centrarite — Desarrollo e ingeniería de software"
-  description="Desarrollamos software a la medida, ofrecemos consultoría y capacitaciones tecnológicas."
+  description="Desarrollamos software a la medida, ofrecemos consultoría técnica y capacitaciones. Ingeniería que escala, software que perdura."
 >
-  <main style="padding-top: 100px; color: white; text-align: center;">
-    <h1>Hola mundo</h1>
-  </main>
+  <Hero lang={lang} />
+  <div class="section-divider"></div>
+  <ServicesSection lang={lang} />
+  <div class="section-divider"></div>
+  <ProductSection lang={lang} />
+  <div class="section-divider"></div>
+  <DifferentiatorsSection lang={lang} />
+  <div class="section-divider"></div>
+  <ProcessSection lang={lang} />
+  <div class="section-divider"></div>
+  <FinalCTA lang={lang} />
 </Layout>
+
+<style>
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, rgba(77, 159, 236, 0.2), transparent);
+    margin: 0 48px;
+  }
+</style>
